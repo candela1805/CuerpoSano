@@ -74,8 +74,8 @@ Ejemplo:
 ```php
 $host = 'localhost';
 $db = 'cuerposanodb';
-$user = 'root';
-$pass = '';
+$user = 'YOUR_DB_USER';
+$pass = 'YOUR_DB_PASSWORD';
 ```
 
 4. Iniciar Apache y MySQL.
