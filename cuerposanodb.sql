@@ -1,4 +1,4 @@
--- Base de datos para el sistema CuerpoSano
+﻿-- Base de datos para el sistema CuerpoSano
 -- Motor: MySQL
 
 DROP DATABASE IF EXISTS CuerpoSanoDB;
@@ -7,7 +7,7 @@ USE CuerpoSanoDB;
 
 -- ============================================
 -- TABLA: Persona
--- Almacena información básica de todas las personas
+-- Almacena informaciÃ³n bÃ¡sica de todas las personas
 -- ============================================
 CREATE TABLE Persona (
     dni VARCHAR(20) PRIMARY KEY,
@@ -23,7 +23,7 @@ CREATE TABLE Persona (
 
 -- ============================================
 -- TABLA: TipoMembresia
--- Define los tipos de membresías disponibles
+-- Define los tipos de membresÃ­as disponibles
 -- ============================================
 CREATE TABLE TipoMembresia (
     idTipo INT AUTO_INCREMENT PRIMARY KEY,
@@ -39,7 +39,7 @@ CREATE TABLE TipoMembresia (
 
 -- ============================================
 -- TABLA: Membresia
--- Registro de membresías específicas
+-- Registro de membresÃ­as especÃ­ficas
 -- ============================================
 CREATE TABLE Membresia (
     idMembresia INT AUTO_INCREMENT PRIMARY KEY,
@@ -57,7 +57,7 @@ CREATE TABLE Membresia (
 
 -- ============================================
 -- TABLA: Empleado
--- Información de empleados del gimnasio
+-- InformaciÃ³n de empleados del gimnasio
 -- ============================================
 CREATE TABLE Empleado (
     idEmpleado INT AUTO_INCREMENT PRIMARY KEY,
@@ -74,7 +74,7 @@ CREATE TABLE Empleado (
 
 -- ============================================
 -- TABLA: Entrenador
--- Información de entrenadores
+-- InformaciÃ³n de entrenadores
 -- ============================================
 CREATE TABLE Entrenador (
     idEntrenador INT AUTO_INCREMENT PRIMARY KEY,
@@ -88,13 +88,13 @@ CREATE TABLE Entrenador (
 
 -- ============================================
 -- TABLA: Actividad
--- Catálogo de actividades ofrecidas
+-- CatÃ¡logo de actividades ofrecidas
 -- ============================================
 CREATE TABLE Actividad (
     idActividad INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     descripcion VARCHAR(300),
-    duracion INT NOT NULL COMMENT 'Duración en minutos',
+    duracion INT NOT NULL COMMENT 'DuraciÃ³n en minutos',
     activo BOOLEAN DEFAULT TRUE,
     CHECK (duracion > 0),
     INDEX idx_nombre (nombre)
@@ -126,7 +126,7 @@ CREATE TABLE Clase (
 -- ============================================
 CREATE TABLE HorarioClase (
     idHorario INT AUTO_INCREMENT PRIMARY KEY,
-    diaSemana ENUM('Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo') NOT NULL,
+    diaSemana ENUM('Lunes', 'Martes', 'MiÃ©rcoles', 'Jueves', 'Viernes', 'SÃ¡bado', 'Domingo') NOT NULL,
     horaInicio TIME NOT NULL,
     horaFin TIME NOT NULL,
     estado ENUM('activo', 'cancelado', 'completo') DEFAULT 'activo',
@@ -139,7 +139,7 @@ CREATE TABLE HorarioClase (
 
 -- ============================================
 -- TABLA: Descuento
--- Catálogo de descuentos disponibles
+-- CatÃ¡logo de descuentos disponibles
 -- ============================================
 CREATE TABLE Descuento (
     idDescuento INT AUTO_INCREMENT PRIMARY KEY,
@@ -157,7 +157,7 @@ CREATE TABLE Descuento (
 
 -- ============================================
 -- TABLA: Miembro
--- Información de miembros del gimnasio
+-- InformaciÃ³n de miembros del gimnasio
 -- ============================================
 CREATE TABLE Miembro (
     idMiembro INT AUTO_INCREMENT PRIMARY KEY,
@@ -236,7 +236,7 @@ CREATE TABLE Pago (
     idPago INT AUTO_INCREMENT PRIMARY KEY,
     monto DECIMAL(10,2) NOT NULL,
     fechaPago DATE NOT NULL,
-    metodoPago ENUM('Efectivo', 'Tarjeta de Crédito', 'Tarjeta de Débito', 'Transferencia Bancaria', 'QR') NOT NULL,
+    metodoPago ENUM('Efectivo', 'Tarjeta de CrÃ©dito', 'Tarjeta de DÃ©bito', 'Transferencia Bancaria', 'QR') NOT NULL,
     referencia VARCHAR(100),
     idMiembro INT NOT NULL,
     estado ENUM('pendiente', 'completado', 'rechazado') DEFAULT 'completado',
@@ -264,7 +264,7 @@ CREATE TABLE Reporte (
 
 -- ============================================
 -- TABLA: MiembroDescuento
--- Relación muchos a muchos entre Miembros y Descuentos
+-- RelaciÃ³n muchos a muchos entre Miembros y Descuentos
 -- ============================================
 CREATE TABLE MiembroDescuento (
     idMiembro INT NOT NULL,
@@ -292,24 +292,26 @@ CREATE TABLE DescuentoInscripcion (
 
 -- ============================================
 -- DATOS DE PRUEBA
+-- Los registros siguientes son ficticios y solo sirven para cargar un entorno local.
+-- No representan personas reales.
 -- ============================================
 
 -- Insertar Personas
 INSERT INTO Persona (dni, nombre, apellido, direccion, telefono, fechaNacimiento, email) VALUES
-('12345678', 'Juan', 'Pérez', 'Av. Principal 123', '555-0001', '1985-03-15', 'juan.perez@email.com'),
-('87654321', 'María', 'García', 'Calle Secundaria 456', '555-0002', '1990-07-22', 'maria.garcia@email.com'),
-('11223344', 'Carlos', 'López', 'Av. Norte 789', '555-0003', '1988-11-10', 'carlos.lopez@email.com'),
-('99887766', 'Ana', 'Martínez', 'Calle Sur 321', '555-0004', '1992-05-18', 'ana.martinez@email.com'),
-('55443322', 'Pedro', 'Rodríguez', 'Av. Este 654', '555-0005', '1987-09-25', 'pedro.rodriguez@email.com');
+('90000001', 'Cliente', 'Demo Uno', 'Direccion demo 1', '0000-0001', '1985-03-15', 'cliente.demo1@example.com'),
+('90000002', 'Cliente', 'Demo Dos', 'Direccion demo 2', '0000-0002', '1990-07-22', 'cliente.demo2@example.com'),
+('90000003', 'Cliente', 'Demo Tres', 'Direccion demo 3', '0000-0003', '1988-11-10', 'cliente.demo3@example.com'),
+('90000004', 'Cliente', 'Demo Cuatro', 'Direccion demo 4', '0000-0004', '1992-05-18', 'cliente.demo4@example.com'),
+('90000005', 'Cliente', 'Demo Cinco', 'Direccion demo 5', '0000-0005', '1987-09-25', 'cliente.demo5@example.com');
 
--- Insertar Tipos de Membresía
+-- Insertar Tipos de MembresÃ­a
 INSERT INTO TipoMembresia (nombre, descripcion, precioBase, duracionDias) VALUES
-('Básica', 'Acceso al gimnasio general', 50.00, 30),
+('BÃ¡sica', 'Acceso al gimnasio general', 50.00, 30),
 ('Premium', 'Acceso con clases grupales', 80.00, 30),
 ('VIP', 'Acceso con entrenador personal', 150.00, 30),
-('Anual', 'Membresía anual con descuento', 500.00, 365);
+('Anual', 'MembresÃ­a anual con descuento', 500.00, 365);
 
--- Insertar Membresías
+-- Insertar MembresÃ­as
 INSERT INTO Membresia (idTipo, costo, duracion, fechaRegistro, estado) VALUES
 (1, 50.00, 30, '2024-01-01', 'activa'),
 (2, 80.00, 30, '2024-01-01', 'activa'),
@@ -318,27 +320,27 @@ INSERT INTO Membresia (idTipo, costo, duracion, fechaRegistro, estado) VALUES
 
 -- Insertar Empleados
 INSERT INTO Empleado (dni, cargo, fechaIngreso, usuario, password, activo) VALUES
-('12345678', 'Administrador', '2023-01-15', 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', TRUE),
-('87654321', 'Recepcionista', '2023-02-01', 'recep', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', TRUE),
-('11223344', 'Supervisor', '2023-01-20', 'super', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', TRUE);
+('90000001', 'Administrador', '2023-01-15', 'admin_demo', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', TRUE),
+('90000002', 'Recepcionista', '2023-02-01', 'recepcion_demo', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', TRUE),
+('90000003', 'Supervisor', '2023-01-20', 'supervisor_demo', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', TRUE);
 
 -- Insertar Entrenadores
 INSERT INTO Entrenador (nombre, especialidad, certificacion, fechaCertificacion, activo) VALUES
-('Roberto Silva', 'Yoga y Pilates', TRUE, '2022-06-15', TRUE),
-('Ana Martínez', 'CrossFit', TRUE, '2021-03-20', TRUE),
-('Luis Rodríguez', 'Musculación', FALSE, NULL, TRUE),
-('Carmen López', 'Spinning', TRUE, '2022-09-10', TRUE),
-('Miguel Torres', 'Zumba', TRUE, '2023-01-05', TRUE);
+('Entrenador Demo 1', 'Yoga y Pilates', TRUE, '2022-06-15', TRUE),
+('Entrenador Demo 2', 'CrossFit', TRUE, '2021-03-20', TRUE),
+('Entrenador Demo 3', 'Musculacion', FALSE, NULL, TRUE),
+('Entrenador Demo 4', 'Spinning', TRUE, '2022-09-10', TRUE),
+('Entrenador Demo 5', 'Zumba', TRUE, '2023-01-05', TRUE);
 
 -- Insertar Actividades
 INSERT INTO Actividad (nombre, descripcion, duracion, activo) VALUES
-('Yoga', 'Clase de relajación y flexibilidad', 60, TRUE),
+('Yoga', 'Clase de relajaciÃ³n y flexibilidad', 60, TRUE),
 ('CrossFit', 'Entrenamiento funcional de alta intensidad', 45, TRUE),
 ('Pilates', 'Ejercicios de fortalecimiento del core', 50, TRUE),
-('Spinning', 'Ciclismo indoor con música', 45, TRUE),
-('Zumba', 'Baile aeróbico latino', 60, TRUE),
+('Spinning', 'Ciclismo indoor con mÃºsica', 45, TRUE),
+('Zumba', 'Baile aerÃ³bico latino', 60, TRUE),
 ('Funcional', 'Entrenamiento funcional general', 50, TRUE),
-('Boxeo', 'Acondicionamiento y técnica de boxeo', 60, TRUE);
+('Boxeo', 'Acondicionamiento y tÃ©cnica de boxeo', 60, TRUE);
 
 -- Insertar Clases
 INSERT INTO Clase (nombre, horaInicio, horaFin, capacidad, idEntrenador, idActividad, activo) VALUES
@@ -351,35 +353,35 @@ INSERT INTO Clase (nombre, horaInicio, horaFin, capacidad, idEntrenador, idActiv
 -- Insertar Horarios de Clases
 INSERT INTO HorarioClase (diaSemana, horaInicio, horaFin, estado, idClase) VALUES
 ('Lunes', '07:00:00', '08:00:00', 'activo', 1),
-('Miércoles', '07:00:00', '08:00:00', 'activo', 1),
+('MiÃ©rcoles', '07:00:00', '08:00:00', 'activo', 1),
 ('Viernes', '07:00:00', '08:00:00', 'activo', 1),
 ('Lunes', '18:00:00', '18:45:00', 'activo', 2),
-('Miércoles', '18:00:00', '18:45:00', 'activo', 2),
+('MiÃ©rcoles', '18:00:00', '18:45:00', 'activo', 2),
 ('Viernes', '18:00:00', '18:45:00', 'activo', 2);
 
 -- Insertar Miembros
 INSERT INTO Miembro (dni, foto, idTipoMembresia, idMembresia, fechaInicio, fechaFin, descuento, estado) VALUES
-('99887766', 'foto1.jpg', 2, 2, '2024-01-01', '2024-01-31', 0.00, 'activo'),
-('55443322', 'foto2.jpg', 3, 3, '2024-01-01', '2024-01-31', 10.00, 'activo');
+('90000004', 'foto-demo-1.jpg', 2, 2, '2024-01-01', '2024-01-31', 0.00, 'activo'),
+('90000005', 'foto-demo-2.jpg', 3, 3, '2024-01-01', '2024-01-31', 10.00, 'activo');
 
 -- Insertar Lectores
 INSERT INTO Lector (tipo, modelo, ubicacion, activo, fechaInstalacion) VALUES
 ('RFID', 'Modelo Pro-100', 'Entrada Principal', TRUE, '2023-01-10'),
-('Código de Barras', 'Scanner USB-200', 'Recepción', TRUE, '2023-01-10');
+('CÃ³digo de Barras', 'Scanner USB-200', 'RecepciÃ³n', TRUE, '2023-01-10');
 
 -- Insertar Pagos
 INSERT INTO Pago (monto, fechaPago, metodoPago, referencia, idMiembro, estado) VALUES
-(80.00, '2024-01-01', 'Tarjeta de Crédito', 'REF-001', 1, 'completado'),
+(80.00, '2024-01-01', 'Tarjeta de CrÃ©dito', 'REF-001', 1, 'completado'),
 (135.00, '2024-01-02', 'Transferencia Bancaria', 'REF-002', 2, 'completado');
 
 -- Insertar Descuentos
 INSERT INTO Descuento (descripcion, porcentaje, tipo, vigenteDesde, vigenteHasta, activo) VALUES
 ('Descuento estudiante', 15.00, 'Estudiante', '2024-01-01', '2024-12-31', TRUE),
 ('Descuento tercera edad', 20.00, 'Adulto Mayor', '2024-01-01', '2024-12-31', TRUE),
-('Promoción verano', 25.00, 'Temporal', '2024-01-01', '2024-03-31', TRUE);
+('PromociÃ³n verano', 25.00, 'Temporal', '2024-01-01', '2024-03-31', TRUE);
 
 -- ============================================
--- VISTAS ÚTILES
+-- VISTAS ÃšTILES
 -- ============================================
 
 -- Vista de miembros activos con sus datos personales
@@ -400,7 +402,7 @@ INNER JOIN Persona p ON m.dni = p.dni
 INNER JOIN TipoMembresia tm ON m.idTipoMembresia = tm.idTipo
 WHERE m.estado = 'activo';
 
--- Vista de clases con información completa
+-- Vista de clases con informaciÃ³n completa
 CREATE VIEW v_clases_completas AS
 SELECT 
     c.idClase,
