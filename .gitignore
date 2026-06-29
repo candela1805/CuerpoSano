@@ -1,0 +1,31 @@
+# Local configuration / secrets
+.env
+.env.*
+!.env.example
+db.local.php
+config.local.php
+
+# User uploads and generated files
+uploads/*
+!uploads/.gitkeep
+
+# Dependencies / caches
+vendor/
+node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.old
+*.swp
+~$*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local server files
+*.local
